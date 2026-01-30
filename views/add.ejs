@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Student</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <h1>Add New Student</h1>
+  <form action="/students" method="POST" enctype="multipart/form-data">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required><br>
+
+    <label for="rollNumber">Roll Number:</label>
+    <input type="text" id="rollNumber" name="rollNumber" required><br>
+
+    <label for="department">Department:</label>
+    <input type="text" id="department" name="department" required><br>
+
+    <label for="year">Year:</label>
+    <input type="number" id="year" name="year" required><br>
+
+    <label for="cgpa">CGPA:</label>
+    <input type="number" step="0.01" id="cgpa" name="cgpa" min="0" max="10" required><br>
+
+    <label for="profession">Profession:</label>
+    <select id="profession" name="profession" required>
+      <option value="">Select Profession</option>
+      <option value="Engineer">Engineer</option>
+      <option value="Doctor">Doctor</option>
+      <option value="Teacher">Teacher</option>
+      <option value="Scientist">Scientist</option>
+      <option value="Artist">Artist</option>
+      <option value="Lawyer">Lawyer</option>
+      <option value="Entrepreneur">Entrepreneur</option>
+      <option value="Designer">Designer</option>
+      <option value="Programmer">Programmer</option>
+      <option value="Manager">Manager</option>
+    </select><br>
+
+    <label for="photo">Photo:</label>
+    <input type="file" id="photo" name="photo" accept="image/*"><br>
+
+    <button type="submit">Add Student</button>
+  </form>
+  <a href="/students">Back to List</a>
+</body>
+</html>

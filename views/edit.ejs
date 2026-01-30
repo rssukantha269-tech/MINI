@@ -1,0 +1,49 @@
+c<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Student</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <h1>Edit Student</h1>
+  <form action="/students/<%= student._id %>?_method=PUT" method="POST" enctype="multipart/form-data">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" value="<%= student.name %>" required><br>
+
+    <label for="rollNumber">Roll Number:</label>
+    <input type="text" id="rollNumber" name="rollNumber" value="<%= student.rollNumber %>" required><br>
+
+    <label for="department">Department:</label>
+    <input type="text" id="department" name="department" value="<%= student.department %>" required><br>
+
+    <label for="year">Year:</label>
+    <input type="number" id="year" name="year" value="<%= student.year && !isNaN(student.year) ? student.year : '' %>"><br>
+
+    <label for="cgpa">CGPA:</label>
+    <input type="number" step="0.01" id="cgpa" name="cgpa" value="<%= student.cgpa && !isNaN(student.cgpa) ? student.cgpa : '' %>" min="0" max="10"><br>
+
+    <label for="profession">Profession:</label>
+    <select id="profession" name="profession" required>
+      <option value="">Select Profession</option>
+      <option value="Engineer" <%= student.profession === 'Engineer' ? 'selected' : '' %>>Engineer</option>
+      <option value="Doctor" <%= student.profession === 'Doctor' ? 'selected' : '' %>>Doctor</option>
+      <option value="Teacher" <%= student.profession === 'Teacher' ? 'selected' : '' %>>Teacher</option>
+      <option value="Scientist" <%= student.profession === 'Scientist' ? 'selected' : '' %>>Scientist</option>
+      <option value="Artist" <%= student.profession === 'Artist' ? 'selected' : '' %>>Artist</option>
+      <option value="Lawyer" <%= student.profession === 'Lawyer' ? 'selected' : '' %>>Lawyer</option>
+      <option value="Entrepreneur" <%= student.profession === 'Entrepreneur' ? 'selected' : '' %>>Entrepreneur</option>
+      <option value="Designer" <%= student.profession === 'Designer' ? 'selected' : '' %>>Designer</option>
+      <option value="Programmer" <%= student.profession === 'Programmer' ? 'selected' : '' %>>Programmer</option>
+      <option value="Manager" <%= student.profession === 'Manager' ? 'selected' : '' %>>Manager</option>
+    </select><br>
+
+    <label for="photo">Photo:</label>
+    <input type="file" id="photo" name="photo" accept="image/*"><br>
+
+    <button type="submit">Update Student</button>
+  </form>
+  <a href="/students">Back to List</a>
+</body>
+</html>
